@@ -1,0 +1,22 @@
+# Demo configuration only. Set real secrets via environment variables.
+spring:
+  application:
+    name: java-spring-ai-rag-kafka-demo
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: rag-demo
+      auto-offset-reset: earliest
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+
+demo:
+  kafka:
+    document-topic: document-events
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
