@@ -7,7 +7,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * Demo security setup: actuator health and the demo API are open locally.
+ * Demo security setup: actuator health and the demo APIs are open locally.
  * Lock this down (OAuth2/JWT) before any real deployment.
  */
 @Configuration
@@ -18,7 +18,7 @@ public class SecurityConfig {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/actuator/health", "/api/rag/**").permitAll()
+                        .requestMatchers("/actuator/health", "/api/rag/**", "/api/analyze/**", "/api/report", "/api/demo/**").permitAll()
                         .anyRequest().authenticated())
                 .build();
     }
