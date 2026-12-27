@@ -1,50 +1,22 @@
 package com.suhash.demo.api;
-
-import com.suhash.demo.analyzer.LegacyApiAnalyzer;
-import com.suhash.demo.report.MigrationReportGenerator;
-import java.util.concurrent.atomic.AtomicReference;
+import com.suhash.demo.analyzer.*;
+import com.suhash.demo.report.ReportGenerator;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
-
-/**
- * Demo endpoints. Ethical use only: analyze artifacts you own or are
- * authorized to assess.
- */
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
 @RestController
 public class AnalyzeController {
-
-    private final LegacyApiAnalyzer analyzer;
-    private final MigrationReportGenerator reportGenerator;
-    private final AtomicReference<LegacyApiAnalyzer.Analysis> last = new AtomicReference<>();
-
-    public AnalyzeController(LegacyApiAnalyzer analyzer, MigrationReportGenerator reportGenerator) {
-        this.analyzer = analyzer;
-        this.reportGenerator = reportGenerator;
-    }
-
-    @PostMapping("/api/analyze/openapi")
-    public LegacyApiAnalyzer.Analysis analyzeOpenApi(@RequestBody String openApiJson) {
-        LegacyApiAnalyzer.Analysis analysis = analyzer.analyzeOpenApi(openApiJson);
-        last.set(analysis);
-        return analysis;
-    }
-
-    @PostMapping("/api/analyze/logs")
-    public LegacyApiAnalyzer.Analysis analyzeLogs(@RequestBody String logs) {
-        LegacyApiAnalyzer.Analysis analysis = analyzer.analyzeLogs(logs);
-        last.set(analysis);
-        return analysis;
-    }
-
-    @GetMapping(value = "/api/report", produces = MediaType.TEXT_PLAIN_VALUE)
+    private final AnalyzerService analyzer; private final ReportGenerator report;
+    public AnalyzeController(AnalyzerService a, ReportGenerator r) { analyzer=a; report=r; }
+    @PostMapping(value="/api/analyze/openapi", consumes=MediaType.APPLICATION_JSON_VALUE)
+    public AnalysisResult openapi(@RequestBody String json) { return analyzer.analyzeOpenApi(json); }
+    @PostMapping(value="/api/analyze/logs", consumes=MediaType.TEXT_PLAIN_VALUE)
+    public AnalysisResult logs(@RequestBody String logs) { return analyzer.analyzeLogs(logs); }
+    @PostMapping(value="/api/analyze/schema", consumes=MediaType.APPLICATION_JSON_VALUE)
+    public Map<String,String> schema(@RequestBody String json) { return analyzer.inferSchema(json); }
+    @GetMapping(value="/api/report", produces="text/markdown")
     public String report() {
-        LegacyApiAnalyzer.Analysis analysis = last.get();
-        if (analysis == null) {
-            return "# Legacy API Migration Report\n\nRun POST /api/analyze/openapi or /api/analyze/logs first.\n";
-        }
-        return reportGenerator.toMarkdown(analysis);
+        return analyzer.last().map(report::markdown)
+            .orElse("# No analysis yet\nPOST /api/analyze/openapi or /api/analyze/logs first.\n");
     }
 }
