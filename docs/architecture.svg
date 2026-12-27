@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+<rect width="960" height="300" fill="#0f2a44"/>
+<text x="480" y="42" fill="#fff" font-family="sans-serif" font-size="24" text-anchor="middle" font-weight="bold">Legacy API Reverse-Engineering &amp; RAG Assistant</text>
+<g font-family="sans-serif" font-size="15" fill="#fff" text-anchor="middle">
+<rect x="40" y="110" width="160" height="70" rx="10" fill="#1f6feb"/><text x="120" y="140">OpenAPI / JSON</text><text x="120" y="162">Logs</text>
+<rect x="280" y="110" width="180" height="70" rx="10" fill="#238636"/><text x="370" y="140">Analyzer</text><text x="370" y="162">Spring Boot · Java 21</text>
+<rect x="540" y="70" width="180" height="70" rx="10" fill="#8957e5"/><text x="630" y="100">Migration Report</text><text x="630" y="122">Markdown</text>
+<rect x="540" y="170" width="180" height="70" rx="10" fill="#d29922"/><text x="630" y="200">RAG Q&amp;A</text><text x="630" y="222">Spring AI ready</text>
+<rect x="780" y="110" width="140" height="70" rx="10" fill="#da3633"/><text x="850" y="140">Kafka</text><text x="850" y="162">Idempotent</text>
+</g>
+<g stroke="#fff" stroke-width="2"><line x1="200" y1="145" x2="280" y2="145"/><line x1="460" y1="130" x2="540" y2="105"/><line x1="460" y1="160" x2="540" y2="205"/><line x1="720" y1="205" x2="780" y2="160"/></g>
+<text x="480" y="278" fill="#c9d1d9" font-family="sans-serif" font-size="14" text-anchor="middle">OAuth2/JWT secured · Ethical use: only systems you own or have permission to analyze</text>
+</svg>
