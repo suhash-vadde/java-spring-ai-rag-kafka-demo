@@ -1,25 +1,12 @@
 package com.suhash.demo.config;
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.*;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
-
-/**
- * Demo security setup: actuator health and the demo APIs are open locally.
- * Lock this down (OAuth2/JWT) before any real deployment.
- */
-@Configuration
-public class SecurityConfig {
-
-    @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http
-                .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/actuator/health", "/api/rag/**", "/api/analyze/**", "/api/report", "/api/demo/**").permitAll()
-                        .anyRequest().authenticated())
-                .build();
-    }
+@Configuration public class SecurityConfig {
+ @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {
+  return http.csrf(c->c.disable())
+   .authorizeHttpRequests(a->a.requestMatchers("/actuator/health","/api/demo/**","/api/analyze/**","/api/report").permitAll().anyRequest().authenticated())
+   .oauth2ResourceServer(o->o.jwt(j->{})) // set spring.security.oauth2.resourceserver.jwt.issuer-uri in real env
+   .build();
+ }
 }
